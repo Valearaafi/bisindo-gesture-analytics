@@ -2,7 +2,7 @@
 
 Repositori analitik data dan eksperimen *Machine Learning* untuk klasifikasi gestur alfabet statis **BISINDO** (*Bahasa Isyarat Indonesia*) (`A`–`Z`), yang dikembangkan sebagai fondasi riset dan pemodelan pada proyek **InkuSense**.
 
-> **Catatan Ruang Lingkup:** Repositori ini berfokus secara khusus pada **analisis kualitas dataset, rekayasa fitur *landmark*, pelatihan model *Multilayer Perceptron* (MLP), serta evaluasi empiris performa model**. Berkas model siap *deployment* (`*.h5`, `*.tflite`, `*.pkl`) dan konfigurasi integrasi aplikasi mobile Flutter/Android sengaja tidak disertakan.
+> **Catatan Ruang Lingkup:** Repositori ini berfokus secara khusus pada **analisis kualitas dataset, rekayasa fitur *landmark*, pelatihan model *Multilayer Perceptron* (MLP), serta evaluasi empiris performa model**.
 
 ---
 
