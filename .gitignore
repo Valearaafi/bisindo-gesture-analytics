@@ -1,0 +1,26 @@
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# Model & deployment artifacts (intentionally excluded from this analytics repository)
+*.h5
+*.keras
+*.tflite
+*.pkl
+labels_*.txt
+scaler_params_*.json
+hand_landmarker.task
+
+# Excluded raw / derived datasets
+*_augmented.csv
+data/raw_images/

@@ -1,0 +1,13 @@
+# Required to run notebooks/01_eda.ipynb locally
+numpy==2.0.1
+pandas==2.2.2
+matplotlib==3.10.0
+seaborn==0.13.2
+scikit-learn==1.6.0
+jupyter==1.0.0
+
+# Required only to re-run the archived training pipeline
+# (notebooks/02_training_mlp.ipynb) from raw image inputs
+tensorflow==2.20.0
+mediapipe==0.10.35
+opencv-python==4.13.0
