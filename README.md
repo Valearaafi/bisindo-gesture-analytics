@@ -2,11 +2,9 @@
 
 Repositori analitik data dan eksperimen *Machine Learning* untuk klasifikasi gestur alfabet statis **BISINDO** (*Bahasa Isyarat Indonesia*) (`A`–`Z`), yang dikembangkan sebagai fondasi riset dan pemodelan pada proyek **InkuSense**.
 
-> **Catatan Ruang Lingkup:** Repositori ini berfokus secara khusus pada **analisis kualitas dataset, rekayasa fitur *landmark*, pelatihan model *Multilayer Perceptron* (MLP), serta evaluasi empiris performa model**.
 
 ---
-
-## 1. Gambaran Umum Proyek (*Project Overview*)
+Gambaran Umum Proyek (*Project Overview*)
 
 **BISINDO Gesture Analytics** mendokumentasikan alur kerja *Machine Learning* secara menyeluruh untuk mengklasifikasikan seluruh **26 huruf alfabet (`A`–`Z`)** pada Bahasa Isyarat Indonesia (**BISINDO**) dari citra gestur statis. Alih-alih melakukan klasifikasi langsung pada piksel citra RGB mentah, *pipeline* ini mengekstraksi **21 titik *landmark* tangan 3D** per tangan menggunakan **MediaPipe Hands** yang menghasilkan **63 fitur koordinat per tangan** (`21 × (x, y, z)`). Karena BISINDO mencakup gestur satu tangan maupun dua tangan, setiap sampel citra dikodekan ke dalam vektor *landmark* berdimensi **126 fitur** (`63` fitur tangan kiri + `63` fitur tangan kanan) dan diklasifikasikan menggunakan arsitektur **Multilayer Perceptron (MLP)** yang terregularisasi.
 
@@ -14,7 +12,7 @@ Dalam ekosistem pengembangan **InkuSense**, repositori ini berperan sebagai cata
 
 ---
 
-## 2. Tujuan Proyek (*Project Objectives*)
+Tujuan Proyek (*Project Objectives*)
 
 - **Mengaudit kualitas ekstraksi *landmark*** pada `9.169` citra statis gestur BISINDO dengan mengukur tingkat keberhasilan deteksi (*detection yield*), kegagalan deteksi, serta komposisi deteksi satu tangan vs. dua tangan.
 - **Menganalisis struktur geometris dan keterpisahan kelas** pada ruang fitur *landmark* berdimensi `126` sebelum tahap pemodelan (*missing values*, duplikasi vektor, varians antar-sendi, korelasi fitur, kemiripan pose rata-rata, dan proyeksi PCA 2D).
@@ -24,7 +22,7 @@ Dalam ekosistem pengembangan **InkuSense**, repositori ini berperan sebagai cata
 
 ---
 
-## 3. Deskripsi Dataset (*Dataset Description*)
+Deskripsi Dataset (*Dataset Description*)
 
 Dataset yang diarsipkan pada folder `data/` merupakan hasil ekstraksi numerik dari `9.169` citra RGB statis untuk `26` kelas huruf (`A`–`Z`), dengan komposisi awal `328`–`360` citra per kelas:
 
@@ -39,7 +37,7 @@ Dataset yang diarsipkan pada folder `data/` merupakan hasil ekstraksi numerik da
 
 ---
 
-## 4. Pemrosesan Data & Ekstraksi Fitur (*Data Processing and Feature Extraction*)
+Pemrosesan Data & Ekstraksi Fitur (*Data Processing and Feature Extraction*)
 
 1. **Ekstraksi *Landmark* Tangan Menggunakan MediaPipe Hands:**
    - Menggunakan `MediaPipe HandLandmarker` (`num_hands = 2`, `min_hand_detection_confidence = 0,3`, `min_hand_presence_confidence = 0,3`), setiap tangan yang terdeteksi menghasilkan **21 *landmark* anatomis** dengan koordinat `(x, y, z)`, yaitu **63 fitur koordinat per tangan** (`21 × 3`).
@@ -58,7 +56,7 @@ Dataset yang diarsipkan pada folder `data/` merupakan hasil ekstraksi numerik da
 
 ---
 
-## 5. Analisis Data Eksploratif (*Exploratory Data Analysis*)
+Analisis Data Eksploratif (*Exploratory Data Analysis*)
 
 Seluruh tahapan eksplorasi diimplementasikan secara *reproducible* pada [`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb) langsung dari berkas di `data/` dan `outputs/`:
 
@@ -70,7 +68,7 @@ Seluruh tahapan eksplorasi diimplementasikan secara *reproducible* pada [`notebo
 
 ---
 
-## 6. Metodologi *Machine Learning* (*Machine Learning Methodology*)
+Metodologi *Machine Learning* (*Machine Learning Methodology*)
 
 Karena MediaPipe Hands sudah mengekstraksi fitur geometris tangan 3D yang terstruktur (`126` fitur tabular kontinu per gambar), algoritma **Multilayer Perceptron (MLP)** dipilih sebagai model klasifikasi utama dibanding arsitektur konvolusional (*CNN*) yang jauh lebih berat. Pendekatan berbasis koordinat *landmark* ini memangkas kompleksitas komputasi dan ukuran model secara drastis, sekaligus menjaga klasifikasi tetap invarian terhadap variasi warna kulit, pakaian, dan latar belakang.
 
@@ -84,7 +82,7 @@ Alur metodologi yang dijalankan meliputi:
 
 ---
 
-## 7. Arsitektur *Multilayer Perceptron* (MLP)
+ Arsitektur *Multilayer Perceptron* (MLP)
 
 Model `InkuSense_MLP` merupakan jaringan *feedforward* yang memetakan `126` fitur *landmark* ternormalisasi ke probabilitas `26` kelas gestur:
 
@@ -106,7 +104,7 @@ Model `InkuSense_MLP` merupakan jaringan *feedforward* yang memetakan `126` fitu
 
 ---
 
-## 8. Pelatihan Model (*Model Training*)
+ Pelatihan Model (*Model Training*)
 
 Model MLP dikompilasi dan dilatih menggunakan TensorFlow/Keras (`2.20.0`) dengan konfigurasi berikut:
 
@@ -123,7 +121,7 @@ Model MLP dikompilasi dan dilatih menggunakan TensorFlow/Keras (`2.20.0`) dengan
 
 ---
 
-## 9. Evaluasi Model (*Model Evaluation*)
+ Evaluasi Model (*Model Evaluation*)
 
 Model dengan bobot terbaik diuji pada `2.265` sampel *testing set* menggunakan lima dimensi evaluasi:
 
@@ -135,7 +133,7 @@ Model dengan bobot terbaik diuji pada `2.265` sampel *testing set* menggunakan l
 
 ---
 
-## 10. Hasil Eksperimen (*Experimental Results*)
+ Hasil Eksperimen (*Experimental Results*)
 
 ### Ringkasan Performa pada *Test Set* (`N = 2.265`)
 
@@ -147,7 +145,7 @@ Model dengan bobot terbaik diuji pada `2.265` sampel *testing set* menggunakan l
 | **F1-Score (Weighted)** | **94,25%** (`0,9425`) |
 | **Rata-rata *Error Rate* per Kelas** | **5,64%** |
 
-### Sorotan Performa per Kelas
+Sorotan Performa per Kelas
 
 - **Recall Sempurna (`100,0%` / *error rate* `0,00%`):** Huruf `C` (`81/81`), `J` (`97/97`), dan `O` (`90/90`).
 - **Kelas dengan *Error Rate* Tertinggi:**
@@ -181,7 +179,7 @@ Pada skrip pelatihan asli (`notebooks/02_training_mlp.ipynb`), augmentasi *mirro
 
 ---
 
-## 11. Struktur Repositori (*Repository Structure*)
+ Struktur Repositori (*Repository Structure*)
 
 ```text
 bisindo-gesture-analytics/
@@ -211,7 +209,7 @@ Agar repositori tetap ringkas dan berfokus pada dokumentasi analitik serta ekspe
 
 ---
 
-## 12. Alat dan Teknologi (*Tools and Technologies*)
+Alat dan Teknologi (*Tools and Technologies*)
 
 | Kategori | Pustaka & Versi |
 |---|---|
